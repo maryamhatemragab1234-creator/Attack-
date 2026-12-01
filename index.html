@@ -3,70 +3,171 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber Security Alert</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHISHING HUNTER</title>
 <style>
-body {
-  background: #080b10;
-  color: #00ff88;
-  font-family: monospace;
-  text-align: center;
-  padding: 35px 15px;
+*{box-sizing:border-box}
+body{
+margin:0;background:#050a07;color:#00ff88;
+font-family:monospace;padding-bottom:30px
 }
-.box {
-  border: 1px solid #00ff88;
-  border-radius: 12px;
-  padding: 25px 15px;
-  max-width: 450px;
-  margin: 40px auto;
-  box-shadow: 0 0 20px #00ff8844;
+header{
+padding:22px 15px;background:#0b130e;
+border-bottom:1px solid #14552f
 }
-h1 { color: #ff3030; }
-.bar {
-  height: 12px;
-  background: #26302d;
-  border-radius: 10px;
-  overflow: hidden;
+.logo{font-size:23px;font-weight:bold}
+.online{font-size:11px;margin-top:8px}
+main{max-width:800px;margin:auto;padding:16px}
+.card{
+background:#0c1510;border:1px solid #17452e;
+border-radius:10px;padding:17px;margin-bottom:17px
 }
-.fill {
-  height: 100%;
-  width: 0;
-  background: #00ff88;
-  animation: load 5s forwards;
+h2{color:#eafff0;font-size:17px}
+.muted{color:#91a99a}
+input,textarea{
+width:100%;background:#050b07;color:#fff;
+border:1px solid #28633f;border-radius:6px;
+padding:12px;font-family:monospace;margin-top:8px
 }
-@keyframes load {
-  to { width: 100%; }
+textarea{min-height:125px;resize:vertical}
+button{
+width:100%;padding:13px;margin-top:12px;
+background:#00bd69;color:#001b0d;
+border:0;border-radius:6px;font-weight:bold;
+font-family:monospace;cursor:pointer
 }
-.warning { color: #ff5555; }
+button.secondary{background:#193325;color:#00ff88}
+.result{display:none;margin-top:16px}
+.score{font-size:40px;font-weight:bold}
+.indicator{
+background:#14231a;padding:11px;
+margin:8px 0;border-radius:5px;color:#eafff0
+}
+.red{color:#ff6666}
+.green{color:#00ff88}
+footer{text-align:center;color:#688473;font-size:11px}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>⚠ SECURITY ALERT ⚠</h1>
-<h2>SIMULATED SYSTEM SCAN</h2>
-<p>Analyzing security status...</p>
-<div class="bar"><div class="fill"></div></div>
-<p>Scanning: <span id="num">0</span>%</p>
-<h2 class="warning" id="status">ANALYSIS RUNNING</h2>
-<p id="result">Please wait...</p>
-<p style="color:white;font-size:12px">
-EDUCATIONAL DEMONSTRATION ONLY
-<br>NO DEVICE ACCESS OR DATA COLLECTION
-</p>
+<header>
+<div class="logo">[ PHISHING HUNTER ]</div>
+<div class="online">● CYBER LAB ONLINE</div>
+</header>
+
+<main>
+<div class="card">
+<h2>SYSTEM DASHBOARD</h2>
+<p class="muted">EMAIL THREAT DETECTION CENTER</p>
+<p>MODULE: <span class="green">EMAIL SECURITY</span></p>
+<p>MODE: EDUCATIONAL SIMULATION</p>
 </div>
+
+<div class="card">
+<h2>EMAIL ANALYZER</h2>
+<p class="muted">Enter a sample email to inspect its security indicators.</p>
+
+<label>Email Subject</label>
+<input id="subject" placeholder="Enter email subject">
+
+<label>Email Message</label>
+<textarea id="message" placeholder="Paste a sample email here..."></textarea>
+
+<button onclick="analyze()">ANALYZE EMAIL</button>
+<button class="secondary" onclick="sample()">LOAD TEST EMAIL</button>
+<button class="secondary" onclick="resetTest()">RESET</button>
+</div>
+
+<div class="card result" id="result">
+<h2>THREAT ANALYSIS REPORT</h2>
+<div class="score" id="score">0/100</div>
+<h3 id="level"></h3>
+<div id="findings"></div>
+<h2>SECURITY RECOMMENDATIONS</h2>
+<div class="indicator">✓ Verify the sender independently.</div>
+<div class="indicator">✓ Avoid unexpected links and attachments.</div>
+<div class="indicator">✓ Never share passwords through email.</div>
+<p class="green">ANALYSIS COMPLETED</p>
+</div>
+
+<div class="card">
+<h2>ABOUT THE PROJECT</h2>
+<p class="muted">
+PHISHING HUNTER is an educational cybersecurity
+tool that demonstrates suspicious email indicators.
+It does not connect to email accounts or collect
+personal information.
+</p>
+<p class="green">NO ACCOUNT ACCESS</p>
+<p class="green">NO PASSWORD COLLECTION</p>
+<p class="green">NO DEVICE ACCESS</p>
+</div>
+</main>
+
+<footer>PHISHING HUNTER © 2026 | CYBER LAB</footer>
+
 <script>
-let n = 0;
-let timer = setInterval(() => {
- n += 2;
- document.getElementById("num").textContent = n;
- if(n >= 100) {
-  clearInterval(timer);
-  document.getElementById("status").textContent =
-  "SIMULATION COMPLETE";
-  document.getElementById("result").textContent =
-  "This was a cybersecurity awareness demo!";
- }
-},100);
+function sample(){
+document.getElementById("subject").value=
+"URGENT! Verify your account immediately";
+document.getElementById("message").value=
+"Dear user, your account will be suspended. "+
+"Click this suspicious link immediately and "+
+"provide your password to avoid losing access.";
+}
+
+function analyze(){
+let s=document.getElementById("subject").value.toLowerCase();
+let m=document.getElementById("message").value.toLowerCase();
+if(!s.trim()&&!m.trim()){
+alert("Please enter an email sample first.");
+return;
+}
+
+let checks=[
+["Urgent or threatening language",
+/urgent|immediately|suspend|suspended|expire|limited|act now/.test(s+" "+m)],
+["Password or sensitive data request",
+/password|verify your account|credit card|bank details|login details/.test(m)],
+["Suspicious link language",
+/click here|click this|open this link|download now/.test(m)],
+["Unexpected account warning",
+/account will be suspended|unusual activity|locked account/.test(m)],
+["Unusual sender or identity claim",
+/security alert|support team|admin team|official account/.test(s+" "+m)]
+];
+
+let count=checks.filter(x=>x[1]).length;
+let score=Math.min(100,count*20);
+let findings=document.getElementById("findings");
+findings.innerHTML="";
+
+checks.forEach(c=>{
+let div=document.createElement("div");
+div.className="indicator";
+div.textContent=(c[1]?"⚠ ":"✓ ")+c[0]+
+(c[1]?" — Detected":" — Not detected");
+findings.appendChild(div);
+});
+
+document.getElementById("score").textContent=score+"/100";
+document.getElementById("score").className=
+"score "+(score>=40?"red":"green");
+
+document.getElementById("level").textContent=
+score>=60?"HIGH RISK — SUSPICIOUS INDICATORS":
+score>=20?"MEDIUM RISK — REVIEW REQUIRED":
+"LOW INDICATOR COUNT — STILL VERIFY";
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetTest(){
+document.getElementById("subject").value="";
+document.getElementById("message").value="";
+document.getElementById("result").style.display="none";
+window.scrollTo({top:0,behavior:"smooth"});
+}
 </script>
 </body>
 </html>
