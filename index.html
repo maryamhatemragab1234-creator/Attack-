@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security Alert</title>
+<style>
+body {
+  background: #080b10;
+  color: #00ff88;
+  font-family: monospace;
+  text-align: center;
+  padding: 35px 15px;
+}
+.box {
+  border: 1px solid #00ff88;
+  border-radius: 12px;
+  padding: 25px 15px;
+  max-width: 450px;
+  margin: 40px auto;
+  box-shadow: 0 0 20px #00ff8844;
+}
+h1 { color: #ff3030; }
+.bar {
+  height: 12px;
+  background: #26302d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  width: 0;
+  background: #00ff88;
+  animation: load 5s forwards;
+}
+@keyframes load {
+  to { width: 100%; }
+}
+.warning { color: #ff5555; }
+</style>
+</head>
+<body>
+<div class="box">
+<h1>⚠ SECURITY ALERT ⚠</h1>
+<h2>SIMULATED SYSTEM SCAN</h2>
+<p>Analyzing security status...</p>
+<div class="bar"><div class="fill"></div></div>
+<p>Scanning: <span id="num">0</span>%</p>
+<h2 class="warning" id="status">ANALYSIS RUNNING</h2>
+<p id="result">Please wait...</p>
+<p style="color:white;font-size:12px">
+EDUCATIONAL DEMONSTRATION ONLY
+<br>NO DEVICE ACCESS OR DATA COLLECTION
+</p>
+</div>
+<script>
+let n = 0;
+let timer = setInterval(() => {
+ n += 2;
+ document.getElementById("num").textContent = n;
+ if(n >= 100) {
+  clearInterval(timer);
+  document.getElementById("status").textContent =
+  "SIMULATION COMPLETE";
+  document.getElementById("result").textContent =
+  "This was a cybersecurity awareness demo!";
+ }
+},100);
+</script>
+</body>
+</html>
